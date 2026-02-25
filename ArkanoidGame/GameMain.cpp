@@ -9,8 +9,9 @@ using namespace ArkanoidGame;
 
 int main()
 {
-	Application app("SnakeGame");
-	app.Run();
+	Application::Instance().Run();
+	//Application app("ArkanoidGame");
+	//app.Run();
 
 	return 0;
 }

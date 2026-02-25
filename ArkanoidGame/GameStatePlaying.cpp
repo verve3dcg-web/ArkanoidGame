@@ -1,12 +1,13 @@
 #include "GameStatePlaying.h"
 #include "Game.h"
 #include "Text.h"
+#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
 namespace ArkanoidGame
 {
-	void InitGameStatePlaying(GameStatePlayingData& data, Game& game)
+	void InitGameStatePlaying(GameStatePlayingData& data)
 	{	
 		// Init game resources (terminate if error)
 		LoadSnakeTextures(data.snake);
@@ -52,13 +53,14 @@ namespace ArkanoidGame
 		data.gameOverSound.setBuffer(data.gameOverSoundBuffer);
 	}
 
-	void ShutdownGameStatePlaying(GameStatePlayingData& data, Game& game)
+	void ShutdownGameStatePlaying(GameStatePlayingData& data)
 	{
 		// We dont need to free resources here, because they will be freed automatically
 	}
 
-	void HandleGameStatePlayingWindowEvent(GameStatePlayingData& data, Game& game, const sf::Event& event)
+	void HandleGameStatePlayingWindowEvent(GameStatePlayingData& data, const sf::Event& event)
 	{
+		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
 		{
 			if (event.key.code == sf::Keyboard::Escape)
@@ -68,8 +70,9 @@ namespace ArkanoidGame
 		}
 	}
 
-	void UpdateGameStatePlaying(GameStatePlayingData& data, Game& game, float timeDelta)
+	void UpdateGameStatePlaying(GameStatePlayingData& data, float timeDelta)
 	{
+		Game& game = Application::Instance().GetGame();
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
 		{
 			data.snake.direction = SnakeDirection::Up;
@@ -125,7 +128,7 @@ namespace ArkanoidGame
 		data.scoreText.setString("Apples eaten: " + std::to_string(data.numEatenApples));
 	}
 
-	void DrawGameStatePlaying(GameStatePlayingData& data, Game& game, sf::RenderWindow& window)
+	void DrawGameStatePlaying(GameStatePlayingData& data, sf::RenderWindow& window)
 	{
 		// Draw background
 		window.draw(data.background);

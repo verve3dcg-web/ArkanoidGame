@@ -1,13 +1,15 @@
 #include "GameStatePlaying.h"
 #include "Game.h"
 #include "Text.h"
+#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
 namespace SnakeGame
 {
-	void InitGameStatePlaying(GameStatePlayingData& data, Game& game)
-	{	
+	void InitGameStatePlaying(GameStatePlayingData& data)
+	{
+		
 		// Init game resources (terminate if error)
 		LoadSnakeTextures(data.snake);
 		assert(data.appleTexture.loadFromFile(TEXTURES_PATH + "Apple.png"));
@@ -52,12 +54,12 @@ namespace SnakeGame
 		data.gameOverSound.setBuffer(data.gameOverSoundBuffer);
 	}
 
-	void ShutdownGameStatePlaying(GameStatePlayingData& data, Game& game)
+	void ShutdownGameStatePlaying(GameStatePlayingData& data)
 	{
 		// We dont need to free resources here, because they will be freed automatically
 	}
 
-	void HandleGameStatePlayingWindowEvent(GameStatePlayingData& data, Game& game, const sf::Event& event)
+	void HandleGameStatePlayingWindowEvent(GameStatePlayingData& data, const sf::Event& event)
 	{
 		if (event.type == sf::Event::KeyPressed)
 		{
@@ -68,7 +70,7 @@ namespace SnakeGame
 		}
 	}
 
-	void UpdateGameStatePlaying(GameStatePlayingData& data, Game& game, float timeDelta)
+	void UpdateGameStatePlaying(GameStatePlayingData& data, float timeDelta)
 	{
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
 		{
@@ -125,7 +127,7 @@ namespace SnakeGame
 		data.scoreText.setString("Apples eaten: " + std::to_string(data.numEatenApples));
 	}
 
-	void DrawGameStatePlaying(GameStatePlayingData& data, Game& game, sf::RenderWindow& window)
+	void DrawGameStatePlaying(GameStatePlayingData& data, sf::RenderWindow& window)
 	{
 		// Draw background
 		window.draw(data.background);

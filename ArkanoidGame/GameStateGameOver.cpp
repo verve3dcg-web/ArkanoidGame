@@ -1,6 +1,7 @@
 #include "GameStateGameOver.h"
 #include "Game.h"
 #include "Text.h"
+#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
@@ -8,8 +9,9 @@ namespace ArkanoidGame
 {
 	const char* PLAYER_NAME = "Player";
 
-	void InitGameStateGameOver(GameStateGameOverData& data, Game& game)
+	void InitGameStateGameOver(GameStateGameOverData& data)
 	{
+		Game& game = Application::Instance().GetGame();
 		assert(data.font.loadFromFile(RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
 
 		data.timeSinceGameOver = 0.f;
@@ -73,13 +75,14 @@ namespace ArkanoidGame
 		data.hintText.setString("Press Space to restart\nEsc to exit to main menu");
 	}
 
-	void ShutdownGameStateGameOver(GameStateGameOverData& data, Game& game)
+	void ShutdownGameStateGameOver(GameStateGameOverData& data)
 	{
 		// We dont need to free resources here, because they will be freed automatically
 	}
 
-	void HandleGameStateGameOverWindowEvent(GameStateGameOverData& data, Game& game, const sf::Event& event)
+	void HandleGameStateGameOverWindowEvent(GameStateGameOverData& data, const sf::Event& event)
 	{
+		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
 		{
 			if (event.key.code == sf::Keyboard::Space)
@@ -93,7 +96,7 @@ namespace ArkanoidGame
 		}
 	}
 
-	void UpdateGameStateGameOver(GameStateGameOverData& data, Game& game, float timeDelta)
+	void UpdateGameStateGameOver(GameStateGameOverData& data, float timeDelta)
 	{
 		data.timeSinceGameOver += timeDelta;
 
@@ -102,7 +105,7 @@ namespace ArkanoidGame
 
 	}
 
-	void DrawGameStateGameOver(GameStateGameOverData& data, Game& game, sf::RenderWindow& window)
+	void DrawGameStateGameOver(GameStateGameOverData& data, sf::RenderWindow& window)
 	{
 		sf::Vector2f viewSize = window.getView().getSize();
 

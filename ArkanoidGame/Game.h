@@ -4,6 +4,7 @@
 #include "Snake.h"
 #include "Sprite.h"
 #include "GameSettings.h"
+
 #include <unordered_map>
 
 namespace ArkanoidGame

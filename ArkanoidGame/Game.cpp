@@ -149,31 +149,31 @@ namespace ArkanoidGame
 		case GameStateType::MainMenu:
 		{
 			state.data = new GameStateMainMenuData();
-			InitGameStateMainMenu(*(GameStateMainMenuData*)state.data, game);
+			InitGameStateMainMenu(*(GameStateMainMenuData*)state.data);
 			break;
 		}
 		case GameStateType::Playing:
 		{
 			state.data = new GameStatePlayingData();
-			InitGameStatePlaying(*(GameStatePlayingData*)state.data, game);
+			InitGameStatePlaying(*(GameStatePlayingData*)state.data);
 			break;
 		}
 		case GameStateType::GameOver:
 		{
 			state.data = new GameStateGameOverData();
-			InitGameStateGameOver(*(GameStateGameOverData*)state.data, game);
+			InitGameStateGameOver(*(GameStateGameOverData*)state.data);
 			break;
 		}
 		case GameStateType::ExitDialog:
 		{
 			state.data = new GameStatePauseMenuData();
-			InitGameStatePauseMenu(*(GameStatePauseMenuData*)state.data, game);
+			InitGameStatePauseMenu(*(GameStatePauseMenuData*)state.data);
 			break;
 		}
 		case GameStateType::Records:
 		{
 			state.data = new GameStateRecordsData();
-			InitGameStateRecords(*(GameStateRecordsData*)state.data, game);
+			InitGameStateRecords(*(GameStateRecordsData*)state.data);
 			break;
 		}
 		default:
@@ -188,31 +188,31 @@ namespace ArkanoidGame
 		{
 		case GameStateType::MainMenu:
 		{
-			ShutdownGameStateMainMenu(*(GameStateMainMenuData*)state.data, game);
+			ShutdownGameStateMainMenu(*(GameStateMainMenuData*)state.data);
 			delete (GameStateMainMenuData*)state.data;
 			break;
 		}
 		case GameStateType::Playing:
 		{
-			ShutdownGameStatePlaying(*(GameStatePlayingData*)state.data, game);
+			ShutdownGameStatePlaying(*(GameStatePlayingData*)state.data);
 			delete (GameStatePlayingData*)state.data;
 			break;
 		}
 		case GameStateType::GameOver:
 		{
-			ShutdownGameStateGameOver(*(GameStateGameOverData*)state.data, game);
+			ShutdownGameStateGameOver(*(GameStateGameOverData*)state.data);
 			delete (GameStateGameOverData*)state.data;
 			break;
 		}
 		case GameStateType::ExitDialog:
 		{
-			ShutdownGameStatePauseMenu(*(GameStatePauseMenuData*)state.data, game);
+			ShutdownGameStatePauseMenu(*(GameStatePauseMenuData*)state.data);
 			delete (GameStatePauseMenuData*)state.data;
 			break;
 		}
 		case GameStateType::Records:
 		{
-			ShutdownGameStateRecords(*(GameStateRecordsData*)state.data, game);
+			ShutdownGameStateRecords(*(GameStateRecordsData*)state.data);
 			delete (GameStateRecordsData*)state.data;
 			break;
 		}
@@ -230,27 +230,27 @@ namespace ArkanoidGame
 		{
 		case GameStateType::MainMenu:
 		{
-			HandleGameStateMainMenuWindowEvent(*(GameStateMainMenuData*)state.data, game, event);
+			HandleGameStateMainMenuWindowEvent(*(GameStateMainMenuData*)state.data, event);
 			break;
 		}
 		case GameStateType::Playing:
 		{
-			HandleGameStatePlayingWindowEvent(*(GameStatePlayingData*)state.data, game, event);
+			HandleGameStatePlayingWindowEvent(*(GameStatePlayingData*)state.data, event);
 			break;
 		}
 		case GameStateType::GameOver:
 		{
-			HandleGameStateGameOverWindowEvent(*(GameStateGameOverData*)state.data, game, event);
+			HandleGameStateGameOverWindowEvent(*(GameStateGameOverData*)state.data, event);
 			break;
 		}
 		case GameStateType::ExitDialog:
 		{
-			HandleGameStatePauseMenuWindowEvent(*(GameStatePauseMenuData*)state.data, game, event);
+			HandleGameStatePauseMenuWindowEvent(*(GameStatePauseMenuData*)state.data, event);
 			break;
 		}
 		case GameStateType::Records:
 		{
-			HandleGameStateRecordsWindowEvent(*(GameStateRecordsData*)state.data, game, event);
+			HandleGameStateRecordsWindowEvent(*(GameStateRecordsData*)state.data, event);
 			break;
 		}
 		default:
@@ -265,27 +265,27 @@ namespace ArkanoidGame
 		{
 		case GameStateType::MainMenu:
 		{
-			UpdateGameStateMainMenu(*(GameStateMainMenuData*)state.data, game, timeDelta);
+			UpdateGameStateMainMenu(*(GameStateMainMenuData*)state.data, timeDelta);
 			break;
 		}
 		case GameStateType::Playing:
 		{
-			UpdateGameStatePlaying(*(GameStatePlayingData*)state.data, game, timeDelta);
+			UpdateGameStatePlaying(*(GameStatePlayingData*)state.data, timeDelta);
 			break;
 		}
 		case GameStateType::GameOver:
 		{
-			UpdateGameStateGameOver(*(GameStateGameOverData*)state.data, game, timeDelta);
+			UpdateGameStateGameOver(*(GameStateGameOverData*)state.data, timeDelta);
 			break;
 		}
 		case GameStateType::ExitDialog:
 		{
-			UpdateGameStatePauseMenu(*(GameStatePauseMenuData*)state.data, game, timeDelta);
+			UpdateGameStatePauseMenu(*(GameStatePauseMenuData*)state.data, timeDelta);
 			break;
 		}
 		case GameStateType::Records:
 		{
-			UpdateGameStateRecords(*(GameStateRecordsData*)state.data, game, timeDelta);
+			UpdateGameStateRecords(*(GameStateRecordsData*)state.data, timeDelta);
 			break;
 		}
 		default:
@@ -300,27 +300,27 @@ namespace ArkanoidGame
 		{
 		case GameStateType::MainMenu:
 		{
-			DrawGameStateMainMenu(*(GameStateMainMenuData*)state.data, game, window);
+			DrawGameStateMainMenu(*(GameStateMainMenuData*)state.data, window);
 			break;
 		}
 		case GameStateType::Playing:
 		{
-			DrawGameStatePlaying(*(GameStatePlayingData*)state.data, game, window);
+			DrawGameStatePlaying(*(GameStatePlayingData*)state.data, window);
 			break;
 		}
 		case GameStateType::GameOver:
 		{
-			DrawGameStateGameOver(*(GameStateGameOverData*)state.data, game, window);
+			DrawGameStateGameOver(*(GameStateGameOverData*)state.data, window);
 			break;
 		}
 		case GameStateType::ExitDialog:
 		{
-			DrawGameStatePauseMenu(*(GameStatePauseMenuData*)state.data, game, window);
+			DrawGameStatePauseMenu(*(GameStatePauseMenuData*)state.data, window);
 			break;
 		}
 		case GameStateType::Records:
 		{
-			DrawGameStateRecords(*(GameStateRecordsData*)state.data, game, window);
+			DrawGameStateRecords(*(GameStateRecordsData*)state.data, window);
 			break;
 		}
 		default:

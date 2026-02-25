@@ -2,13 +2,15 @@
 #include "Text.h"
 #include "Game.h"
 #include "GameSettings.h"
+#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
 namespace ArkanoidGame
 {
-	void InitGameStateRecords(GameStateRecordsData& data, Game& game)
+	void InitGameStateRecords(GameStateRecordsData& data)
 	{
+		Game& game = Application::Instance().GetGame();
 		assert(data.font.loadFromFile(RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
 
 		data.titleText.setString("RECORDS");
@@ -45,13 +47,14 @@ namespace ArkanoidGame
 		data.hintText.setCharacterSize(24);
 	}
 
-	void ShutdownGameStateRecords(GameStateRecordsData& data, Game& game)
+	void ShutdownGameStateRecords(GameStateRecordsData& data)
 	{
 		// Nothing to clear here
 	}
 
-	void HandleGameStateRecordsWindowEvent(GameStateRecordsData& data, Game& game, const sf::Event& event)
+	void HandleGameStateRecordsWindowEvent(GameStateRecordsData& data, const sf::Event& event)
 	{
+		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
 		{
 			if (event.key.code == sf::Keyboard::Escape)
@@ -61,12 +64,12 @@ namespace ArkanoidGame
 		}
 	}
 
-	void UpdateGameStateRecords(GameStateRecordsData& data, Game& game, float timeDelta)
+	void UpdateGameStateRecords(GameStateRecordsData& data, float timeDelta)
 	{
 
 	}
 
-	void DrawGameStateRecords(GameStateRecordsData& data, Game& game, sf::RenderWindow& window)
+	void DrawGameStateRecords(GameStateRecordsData& data, sf::RenderWindow& window)
 	{
 		sf::Vector2f viewSize = window.getView().getSize();
 
