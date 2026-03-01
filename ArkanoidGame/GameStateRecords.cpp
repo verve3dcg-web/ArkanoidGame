@@ -1,16 +1,15 @@
 #include "GameStateRecords.h"
+#include "Application.h"
 #include "Text.h"
 #include "Game.h"
 #include "GameSettings.h"
-#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	void InitGameStateRecords(GameStateRecordsData& data)
 	{
-		Game& game = Application::Instance().GetGame();
 		assert(data.font.loadFromFile(RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
 
 		data.titleText.setString("RECORDS");
@@ -20,6 +19,7 @@ namespace ArkanoidGame
 
 		data.tableTexts.reserve(MAX_RECORDS_TABLE_SIZE);
 
+		Game& game = Application::Instance().GetGame();
 		std::map<int, std::string> sortedRecordsTable;
 		for (const auto& item : game.recordsTable)
 		{
@@ -54,12 +54,11 @@ namespace ArkanoidGame
 
 	void HandleGameStateRecordsWindowEvent(GameStateRecordsData& data, const sf::Event& event)
 	{
-		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
 		{
 			if (event.key.code == sf::Keyboard::Escape)
 			{
-				PopGameState(game);
+				PopGameState(Application::Instance().GetGame());
 			}
 		}
 	}

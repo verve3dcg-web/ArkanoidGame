@@ -1,11 +1,9 @@
 #pragma once
 #include <string>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	// Resources path
-	const std::string GAME_NAME = "ArkanoidGame";
-
 	const std::string RESOURCES_PATH = "Resources/";
 	const std::string TEXTURES_PATH = RESOURCES_PATH + "Textures/";
 	const std::string FONTS_PATH = RESOURCES_PATH + "Fonts/";
@@ -26,5 +24,7 @@ namespace ArkanoidGame
 	const unsigned int ROCKS_COUNT = 20;
 
 	const int MAX_RECORDS_TABLE_SIZE = 5;
-	extern const char* PLAYER_NAME; // We need to define this constant in some SPP
+	extern const char* PLAYER_NAME; // We need to define this constant in some CPP
+
+	const std::string GAME_NAME = "SnakeGame";
 }

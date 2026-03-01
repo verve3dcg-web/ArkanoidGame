@@ -2,7 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	struct Game;
 

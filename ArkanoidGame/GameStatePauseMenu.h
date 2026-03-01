@@ -1,9 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Application.h"
 #include "Menu.h"
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	struct Game;
 
@@ -15,8 +14,6 @@ namespace ArkanoidGame
 		sf::Text titleText;
 
 		Menu menu;
-		MenuItem resumeItem;
-		MenuItem exitItem;
 	};
 
 	void InitGameStatePauseMenu(GameStatePauseMenuData& data);

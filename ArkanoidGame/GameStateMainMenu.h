@@ -1,24 +1,14 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 #include "Menu.h"
-#include "Application.h"
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	struct Game;
 
 	struct GameStateMainMenuData
 	{
 		sf::Font font;
-
-		MenuItem startGameItem;
-		MenuItem optionsItem;
-		MenuItem optionsInfiniteApplesItem;
-		MenuItem optionsWithAccelerationItem;
-		MenuItem recordsItem;
-		MenuItem exitGameItem;
-		MenuItem yesItem;
-		MenuItem noItem;
 		Menu menu;
 	};
 

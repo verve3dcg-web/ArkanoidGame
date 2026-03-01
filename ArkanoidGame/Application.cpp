@@ -1,16 +1,16 @@
 #include "Application.h"
 #include <cstdlib>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	Application& Application::Instance()
 	{
 		static Application instance;
 		return instance;
-		// TODO: insert return statement here
 	}
+
 	Application::Application() :
-		window(sf::VideoMode(ArkanoidGame::SCREEN_WIDTH, ArkanoidGame::SCREEN_HEGHT), GAME_NAME)
+		window(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEGHT), GAME_NAME)
 	{
 		// Init random number generator
 		unsigned int seed = (unsigned int)time(nullptr); // Get current time as seed. You can also use any other number to fix randomization
@@ -23,8 +23,6 @@ namespace ArkanoidGame
 	{
 		ShutdownGame(game);
 	}
-
-
 
 	void Application::Run()
 	{

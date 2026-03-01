@@ -1,17 +1,16 @@
 #include "GameStateGameOver.h"
+#include "Application.h"
 #include "Game.h"
 #include "Text.h"
-#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	const char* PLAYER_NAME = "Player";
 
 	void InitGameStateGameOver(GameStateGameOverData& data)
 	{
-		Game& game = Application::Instance().GetGame();
 		assert(data.font.loadFromFile(RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
 
 		data.timeSinceGameOver = 0.f;
@@ -29,6 +28,7 @@ namespace ArkanoidGame
 		data.recordsTableTexts.reserve(MAX_RECORDS_TABLE_SIZE);
 
 		std::multimap<int, std::string> sortedRecordsTable;
+		Game& game = Application::Instance().GetGame();
 		int snakeScores = game.recordsTable[PLAYER_NAME];
 		for (const auto& item : game.recordsTable)
 		{
@@ -82,16 +82,15 @@ namespace ArkanoidGame
 
 	void HandleGameStateGameOverWindowEvent(GameStateGameOverData& data, const sf::Event& event)
 	{
-		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
 		{
 			if (event.key.code == sf::Keyboard::Space)
 			{
-				SwitchGameState(game, GameStateType::Playing);
+				SwitchGameState(Application::Instance().GetGame(), GameStateType::Playing);
 			}
 			else if (event.key.code == sf::Keyboard::Escape)
 			{
-				SwitchGameState(game, GameStateType::MainMenu);
+				SwitchGameState(Application::Instance().GetGame(), GameStateType::MainMenu);
 			}
 		}
 	}

@@ -5,13 +5,11 @@
 #include "Application.h"
 
 
-using namespace ArkanoidGame;
+using namespace SnakeGame;
 
 int main()
 {
 	Application::Instance().Run();
-	//Application app("ArkanoidGame");
-	//app.Run();
 
 	return 0;
 }

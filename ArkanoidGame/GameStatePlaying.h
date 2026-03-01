@@ -4,7 +4,7 @@
 #include "Snake.h"
 
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	struct Game;
 

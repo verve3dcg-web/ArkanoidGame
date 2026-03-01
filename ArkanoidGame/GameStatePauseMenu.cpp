@@ -1,11 +1,11 @@
 #include "GameStatePauseMenu.h"
-#include "Game.h"
 #include "Application.h"
+#include "Game.h"
 #include <assert.h>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
-	void ArkanoidGame::InitGameStatePauseMenu(GameStatePauseMenuData& data)
+	void InitGameStatePauseMenu(GameStatePauseMenuData& data)
 	{
 		assert(data.font.loadFromFile(RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
 
@@ -16,29 +16,37 @@ namespace ArkanoidGame
 		data.titleText.setCharacterSize(48);
 		data.titleText.setFillColor(sf::Color::Red);
 
-		data.menu.rootItem.childrenOrientation = Orientation::Vertical;
-		data.menu.rootItem.childrenAlignment = Alignment::Middle;
-		data.menu.rootItem.children.push_back(&data.resumeItem);
-		data.menu.rootItem.children.push_back(&data.exitItem);
-		
-		data.resumeItem.text.setString("Return to game");
-		data.resumeItem.text.setFont(data.font);
-		data.resumeItem.text.setCharacterSize(24);
+		MenuItem resumeItem;
+		resumeItem.text.setString("Return to game");
+		resumeItem.text.setFont(data.font);
+		resumeItem.text.setCharacterSize(24);
+		resumeItem.onPressCallback = [](MenuItem&) {
+			PopGameState(Application::Instance().GetGame());
+			};
 
-		data.exitItem.text.setString("Exit to main menu");
-		data.exitItem.text.setFont(data.font);
-		data.exitItem.text.setCharacterSize(24);
+		MenuItem exitItem;
+		exitItem.text.setString("Exit to main menu");
+		exitItem.text.setFont(data.font);
+		exitItem.text.setCharacterSize(24);
+		exitItem.onPressCallback = [](MenuItem&) {
+			SwitchGameState(Application::Instance().GetGame(), GameStateType::MainMenu);
+			};
 
-		InitMenuItem(data.menu.rootItem);
-		SelectMenuItem(data.menu, &data.resumeItem);
+		MenuItem pauseMenu;
+		pauseMenu.childrenOrientation = Orientation::Vertical;
+		pauseMenu.childrenAlignment = Alignment::Middle;
+		pauseMenu.childrens.push_back(resumeItem);
+		pauseMenu.childrens.push_back(exitItem);
+
+		data.menu.Init(pauseMenu);
 	}
 
-	void ArkanoidGame::ShutdownGameStatePauseMenu(GameStatePauseMenuData& data)
+	void ShutdownGameStatePauseMenu(GameStatePauseMenuData& data)
 	{
 		// We dont need to free resources here, because they will be freed automatically
 	}
 
-	void ArkanoidGame::HandleGameStatePauseMenuWindowEvent(GameStatePauseMenuData& data, const sf::Event& event)
+	void HandleGameStatePauseMenuWindowEvent(GameStatePauseMenuData& data, const sf::Event& event)
 	{
 		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
@@ -48,41 +56,29 @@ namespace ArkanoidGame
 				PopGameState(game);
 			}
 
-			if (data.menu.selectedItem == nullptr)
-			{
-				return;
-			}
-
 			if (event.key.code == sf::Keyboard::Enter)
 			{
-				if (data.menu.selectedItem == &data.resumeItem)
-				{
-					PopGameState(game);
-				}
-				else if (data.menu.selectedItem == &data.exitItem)
-				{
-					SwitchGameState(game, GameStateType::MainMenu);
-				}
+				data.menu.PressOnSelectedItem();
 			}
 
-			Orientation orientation = data.menu.selectedItem->parent->childrenOrientation;
+			Orientation orientation = data.menu.GetCurrentContext().childrenOrientation;
 			if (event.key.code == sf::Keyboard::Up)
 			{
-				SelectPreviousMenuItem(data.menu);
+				data.menu.SwitchToPreviousMenuItem();
 			}
 			else if (event.key.code == sf::Keyboard::Down)
 			{
-				SelectNextMenuItem(data.menu);
+				data.menu.SwitchToNextMenuItem();
 			}
 		}
 	}
 
-	void ArkanoidGame::UpdateGameStatePauseMenu(GameStatePauseMenuData& data, float timeDelta)
+	void UpdateGameStatePauseMenu(GameStatePauseMenuData& data, float timeDelta)
 	{
 
 	}
 
-	void ArkanoidGame::DrawGameStatePauseMenu(GameStatePauseMenuData& data, sf::RenderWindow& window)
+	void DrawGameStatePauseMenu(GameStatePauseMenuData& data, sf::RenderWindow& window)
 	{
 		sf::Vector2f viewSize = (sf::Vector2f)window.getView().getSize();
 		
@@ -93,7 +89,7 @@ namespace ArkanoidGame
 		data.titleText.setPosition(viewSize.x / 2.f, 100);
 		window.draw(data.titleText);
 
-		DrawMenu(data.menu, window, window.getView().getCenter(), { 0.5f, 0.f });
+		data.menu.Draw(window, window.getView().getCenter(), { 0.5f, 0.f });
 	}
 
 }

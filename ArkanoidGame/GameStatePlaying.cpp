@@ -1,11 +1,11 @@
 #include "GameStatePlaying.h"
+#include "Application.h"
 #include "Game.h"
 #include "Text.h"
-#include "Application.h"
 #include <assert.h>
 #include <sstream>
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	void InitGameStatePlaying(GameStatePlayingData& data)
 	{	
@@ -60,19 +60,17 @@ namespace ArkanoidGame
 
 	void HandleGameStatePlayingWindowEvent(GameStatePlayingData& data, const sf::Event& event)
 	{
-		Game& game = Application::Instance().GetGame();
 		if (event.type == sf::Event::KeyPressed)
 		{
 			if (event.key.code == sf::Keyboard::Escape)
 			{
-				PushGameState(game, GameStateType::ExitDialog, false);
+				PushGameState(Application::Instance().GetGame(), GameStateType::ExitDialog, false);
 			}
 		}
 	}
 
 	void UpdateGameStatePlaying(GameStatePlayingData& data, float timeDelta)
 	{
-		Game& game = Application::Instance().GetGame();
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
 		{
 			data.snake.direction = SnakeDirection::Up;
@@ -93,6 +91,7 @@ namespace ArkanoidGame
 		// Update snake
 		MoveSnake(data.snake, timeDelta);
 
+		Game& game = Application::Instance().GetGame();
 		if (CheckSpriteIntersection(*data.snake.head, data.apple)) {
 			data.eatAppleSound.play();
 

@@ -7,7 +7,7 @@
 #include "GameStateMainMenu.h"
 #include "GameStateRecords.h"
 
-namespace ArkanoidGame
+namespace SnakeGame
 {
 	void InitGame(Game& game)
 	{
@@ -40,7 +40,7 @@ namespace ArkanoidGame
 
 			if (game.gameStateStack.size() > 0)
 			{
-				HandleWindowEventGameState(game, game.gameStateStack.back(), event);
+				HandleWindowEventGameState(game.gameStateStack.back(), event);
 			}
 		}
 	}
@@ -52,7 +52,7 @@ namespace ArkanoidGame
 			// Shutdown all game states
 			while (game.gameStateStack.size() > 0)
 			{
-				ShutdownGameState(game, game.gameStateStack.back());
+				ShutdownGameState(game.gameStateStack.back());
 				game.gameStateStack.pop_back();
 			}
 		}
@@ -61,7 +61,7 @@ namespace ArkanoidGame
 			// Shutdown only current game state
 			if (game.gameStateStack.size() > 0)
 			{
-				ShutdownGameState(game, game.gameStateStack.back());
+				ShutdownGameState(game.gameStateStack.back());
 				game.gameStateStack.pop_back();
 			}
 		}
@@ -70,7 +70,7 @@ namespace ArkanoidGame
 		if (game.pendingGameStateType != GameStateType::None)
 		{
 			game.gameStateStack.push_back({ game.pendingGameStateType, nullptr, game.pendingGameStateIsExclusivelyVisible });
-			InitGameState(game, game.gameStateStack.back());
+			InitGameState(game.gameStateStack.back());
 		}
 
 		game.gameStateChangeType = GameStateChangeType::None;
@@ -79,7 +79,7 @@ namespace ArkanoidGame
 
 		if (game.gameStateStack.size() > 0)
 		{
-			UpdateGameState(game, game.gameStateStack.back(), timeDelta);
+			UpdateGameState(game.gameStateStack.back(), timeDelta);
 			return true;
 		}
 
@@ -102,7 +102,7 @@ namespace ArkanoidGame
 
 			for (auto it = visibleGameStates.rbegin(); it != visibleGameStates.rend(); ++it)
 			{
-				DrawGameState(game, **it, window);
+				DrawGameState(**it, window);
 			}
 		}
 	}
@@ -112,7 +112,7 @@ namespace ArkanoidGame
 		// Shutdown all game states
 		while (game.gameStateStack.size() > 0)
 		{
-			ShutdownGameState(game, game.gameStateStack.back());
+			ShutdownGameState(game.gameStateStack.back());
 			game.gameStateStack.pop_back();
 		}
 
@@ -142,7 +142,7 @@ namespace ArkanoidGame
 		game.gameStateChangeType = GameStateChangeType::Switch;
 	}
 
-	void InitGameState(Game& game, GameState& state)
+	void InitGameState(GameState& state)
 	{
 		switch (state.type)
 		{
@@ -182,7 +182,7 @@ namespace ArkanoidGame
 		}
 	}
 
-	void ShutdownGameState(Game& game, GameState& state)
+	void ShutdownGameState(GameState& state)
 	{
 		switch (state.type)
 		{
@@ -224,7 +224,7 @@ namespace ArkanoidGame
 		state.data = nullptr;
 	}
 
-	void HandleWindowEventGameState(Game& game, GameState& state, sf::Event& event)
+	void HandleWindowEventGameState(GameState& state, sf::Event& event)
 	{
 		switch (state.type)
 		{
@@ -259,7 +259,7 @@ namespace ArkanoidGame
 		}
 	}
 
-	void UpdateGameState(Game& game, GameState& state, float timeDelta)
+	void UpdateGameState(GameState& state, float timeDelta)
 	{
 		switch (state.type)
 		{
@@ -294,7 +294,7 @@ namespace ArkanoidGame
 		}
 	}
 
-	void DrawGameState(Game& game, GameState& state, sf::RenderWindow& window)
+	void DrawGameState(GameState& state, sf::RenderWindow& window)
 	{
 		switch (state.type)
 		{
@@ -329,4 +329,9 @@ namespace ArkanoidGame
 		}
 	}
 
+	bool IsEnableOptions(const Game& game, GameOptions option)
+	{
+		bool isEnable = ((std::uint8_t)game.options & (std::uint8_t)option) != (std::uint8_t)GameOptions::Empty;
+		return isEnable;
+	}
 }
